@@ -3,7 +3,7 @@ import xml.etree.ElementTree as ET
 
 from ament_index_python.packages import get_package_share_path
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument
+from launch.actions import DeclareLaunchArgument, OpaqueFunction
 from launch.conditions import IfCondition
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
@@ -11,14 +11,15 @@ from launch_ros.actions import Node
 from mobile_manipulator_set.model import ARM, robot_tree, semantic
 
 
-def generate_launch_description():
+def setup(context):
     assets = get_package_share_path('mobile_manipulator_set') / 'assets'
     package = get_package_share_path('front_arm_isaac')
     root = robot_tree(assets)
     hardware = ET.SubElement(root, 'ros2_control', name='IsaacRobot1', type='system')
-    ET.SubElement(ET.SubElement(hardware, 'hardware'), 'plugin').text = (
-        'front_arm_isaac/JointTopicSystem'
-    )
+    plugin = ET.SubElement(hardware, 'hardware')
+    ET.SubElement(plugin, 'plugin').text = 'front_arm_isaac/JointTopicSystem'
+    ET.SubElement(plugin, 'param', name='feedback_timeout_ms').text = str(
+        LaunchConfiguration('feedback_timeout_ms').perform(context))
     for name in ARM:
         joint = ET.SubElement(hardware, 'joint', name=name)
         ET.SubElement(joint, 'command_interface', name='position')
@@ -65,9 +66,7 @@ def generate_launch_description():
         'publish_planning_scene': True,
     }
     feedback = [('joint_states', '/robot1/joint_states')]
-    return LaunchDescription([
-        DeclareLaunchArgument('use_sim_time', default_value='true'),
-        DeclareLaunchArgument('moveit', default_value='true'),
+    return [
         Node(package='robot_state_publisher', executable='robot_state_publisher',
              parameters=[description], remappings=feedback, output='screen'),
         Node(package='controller_manager', executable='ros2_control_node',
@@ -78,4 +77,15 @@ def generate_launch_description():
         Node(package='moveit_ros_move_group', executable='move_group',
              condition=IfCondition(LaunchConfiguration('moveit')),
              parameters=[description, moveit], remappings=feedback, output='screen'),
+    ]
+
+
+def generate_launch_description():
+    return LaunchDescription([
+        # use_sim_time:=true needs a /clock publisher (Isaac ROS2PublishClock). Without
+        # /clock the controller_manager never advances: GPU_VALIDATION_PENDING.
+        DeclareLaunchArgument('use_sim_time', default_value='false'),
+        DeclareLaunchArgument('moveit', default_value='true'),
+        DeclareLaunchArgument('feedback_timeout_ms', default_value='500'),
+        OpaqueFunction(function=setup),
     ])
