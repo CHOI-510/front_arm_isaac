@@ -1,0 +1,3 @@
+<library path="isaac_system">
+  <class name="front_arm_isaac/JointTopicSystem" type="front_arm_isaac::JointTopicSystem" base_class_type="hardware_interface::SystemInterface"/>
+</library>

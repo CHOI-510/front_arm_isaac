@@ -1,0 +1,20 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+    arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+arm_controller:
+  ros__parameters:
+    joints: [ur_shoulder_pan_joint, ur_shoulder_lift_joint, ur_elbow_joint, ur_wrist_1_joint, ur_wrist_2_joint, ur_wrist_3_joint]
+    command_interfaces: [position]
+    state_interfaces: [position]
+    allow_partial_joints_goal: true
+    interpolate_from_desired_state: false
+    constraints:
+      goal_time: 1.0
+      ur_shoulder_pan_joint: {trajectory: 0.10, goal: 0.01}
+      ur_shoulder_lift_joint: {trajectory: 0.10, goal: 0.01}
+      ur_elbow_joint: {trajectory: 0.10, goal: 0.01}
+      ur_wrist_1_joint: {trajectory: 0.10, goal: 0.01}
+      ur_wrist_2_joint: {trajectory: 0.10, goal: 0.01}
+      ur_wrist_3_joint: {trajectory: 0.10, goal: 0.01}
