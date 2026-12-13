@@ -1,0 +1,220 @@
+{
+  "cpu_prechecks": {
+    "colcon_build_packages": 4,
+    "colcon_test": "8 tests, 0 failures",
+    "usd_urdf_check": "ALL PASSED (0 failures)",
+    "fake_isaac_10_scenarios": "10/10 PASS"
+  },
+  "step1_2_topics": {
+    "joint_states_hz": 57.55,
+    "joint_states_count": 65,
+    "arm_joints_present": true,
+    "joint_command_sub_count": 1,
+    "clock_hz": 115.06,
+    "clock_publisher_count": 2,
+    "note": "Existing /World/Robot1ROS2 remained active in runtime after session-layer SetActive(False), causing 2 /clock publishers; arm joint_command had 0 conflicting publishers."
+  },
+  "step3_bridge_connect": {
+    "max_init_cmd_state_diff_rad": 0.0029,
+    "conflict_warnings": 0
+  },
+  "step4_direct_1axis": {
+    "joint": "ur_wrist_3_joint",
+    "start_rad": -0.0007,
+    "goal_rad": 0.0193,
+    "measured_at_goal_rad": 0.0189,
+    "measured_delta_rad": 0.0196,
+    "goal_error_rad": -0.0004,
+    "final_rad": -0.0019,
+    "return_error_rad": -0.0012,
+    "other_joints_drift_rad": {
+      "ur_shoulder_pan_joint": 0.0,
+      "ur_shoulder_lift_joint": 0.0036,
+      "ur_elbow_joint": 0.0049,
+      "ur_wrist_1_joint": -0.0008,
+      "ur_wrist_2_joint": 0.0005
+    },
+    "n_samples": 377,
+    "pass_within_0_01_rad": true
+  },
+  "step5a_5b_fjt": {
+    "wrist3_out_err_rad": -0.0005,
+    "wrist3_ret_err_rad": 0.0015,
+    "pan_out_err_rad": -0.0002,
+    "pan_ret_err_rad": 0.0001,
+    "cancel_status": 5,
+    "cancel_wall_s": 1.25,
+    "cancel_hold_drift_1s_rad": -0.0145
+  },
+  "step5c_pause_safety": {
+    "use_sim_time_false": {
+      "use_sim_time": false,
+      "status": 6,
+      "error_code": -1,
+      "abort_delay_after_pause_s": 0.5,
+      "cmds_after_abort_while_paused_1s": 0,
+      "cmds_after_resume_no_reactivate_1s": 0
+    },
+    "use_sim_time_true": {
+      "status": null,
+      "error_code": null,
+      "error_string": "",
+      "abort_delay_after_pause_s": null,
+      "js_while_paused_1_5s": 0,
+      "cmds_after_abort_while_paused_1_5s": 0,
+      "js_after_resume_1_5s": 82,
+      "cmds_after_resume_no_reactivate_1_5s": 0
+    }
+  },
+  "step6_moveit_6axis": {
+    "use_sim_time_false": {
+      "error_code": -4,
+      "reason": "move_group current_state_monitor wall-vs-sim timestamp mismatch -> CONTROL_FAILED (-4)"
+    },
+    "use_sim_time_true": {
+      "use_sim_time": true,
+      "out_0_05": {
+        "label": "OUT_6AXIS",
+        "action_status": 4,
+        "moveit_error_code": 1,
+        "planning_time_s": 0.0,
+        "wall_total_s": 1.721,
+        "traj_points": 12,
+        "target_rad": {
+          "ur_shoulder_pan_joint": 0.0502,
+          "ur_shoulder_lift_joint": -0.0021,
+          "ur_elbow_joint": 0.1156,
+          "ur_wrist_1_joint": -0.06,
+          "ur_wrist_2_joint": 0.0535,
+          "ur_wrist_3_joint": 0.0459
+        },
+        "final_state_rad": {
+          "ur_shoulder_pan_joint": 0.0489,
+          "ur_shoulder_lift_joint": -0.0046,
+          "ur_elbow_joint": 0.1208,
+          "ur_wrist_1_joint": -0.0593,
+          "ur_wrist_2_joint": 0.0582,
+          "ur_wrist_3_joint": 0.0415
+        },
+        "final_err_rad": {
+          "ur_shoulder_pan_joint": -0.0013,
+          "ur_shoulder_lift_joint": -0.0025,
+          "ur_elbow_joint": 0.0052,
+          "ur_wrist_1_joint": 0.0007,
+          "ur_wrist_2_joint": 0.0047,
+          "ur_wrist_3_joint": -0.0044
+        },
+        "max_abs_err_rad": 0.0052,
+        "within_0_01_rad": true
+      },
+      "ret_0_05": {
+        "label": "RET_6AXIS",
+        "action_status": 4,
+        "moveit_error_code": 1,
+        "planning_time_s": 0.0,
+        "wall_total_s": 1.732,
+        "traj_points": 12,
+        "target_rad": {
+          "ur_shoulder_pan_joint": 0.0002,
+          "ur_shoulder_lift_joint": 0.0479,
+          "ur_elbow_joint": 0.0656,
+          "ur_wrist_1_joint": -0.01,
+          "ur_wrist_2_joint": 0.0035,
+          "ur_wrist_3_joint": 0.0959
+        },
+        "final_state_rad": {
+          "ur_shoulder_pan_joint": 0.0034,
+          "ur_shoulder_lift_joint": 0.0584,
+          "ur_elbow_joint": 0.0765,
+          "ur_wrist_1_joint": -0.0045,
+          "ur_wrist_2_joint": 0.003,
+          "ur_wrist_3_joint": 0.0976
+        },
+        "final_err_rad": {
+          "ur_shoulder_pan_joint": 0.0032,
+          "ur_shoulder_lift_joint": 0.0105,
+          "ur_elbow_joint": 0.0109,
+          "ur_wrist_1_joint": 0.0055,
+          "ur_wrist_2_joint": -0.0005,
+          "ur_wrist_3_joint": 0.0017
+        },
+        "max_abs_err_rad": 0.0109,
+        "within_0_01_rad": false
+      },
+      "out_0_20": {
+        "label": "LARGE_6AXIS_OUT",
+        "action_status": 4,
+        "moveit_error_code": 1,
+        "planning_time_s": 0.0,
+        "wall_total_s": 2.783,
+        "traj_points": 22,
+        "target_rad": {
+          "ur_shoulder_pan_joint": 0.2002,
+          "ur_shoulder_lift_joint": -0.1021,
+          "ur_elbow_joint": 0.2156,
+          "ur_wrist_1_joint": -0.11,
+          "ur_wrist_2_joint": 0.1035,
+          "ur_wrist_3_joint": -0.0541
+        },
+        "final_state_rad": {
+          "ur_shoulder_pan_joint": 0.2033,
+          "ur_shoulder_lift_joint": -0.0926,
+          "ur_elbow_joint": 0.2283,
+          "ur_wrist_1_joint": -0.1077,
+          "ur_wrist_2_joint": 0.1082,
+          "ur_wrist_3_joint": -0.0597
+        },
+        "final_err_rad": {
+          "ur_shoulder_pan_joint": 0.0031,
+          "ur_shoulder_lift_joint": 0.0095,
+          "ur_elbow_joint": 0.0127,
+          "ur_wrist_1_joint": 0.0023,
+          "ur_wrist_2_joint": 0.0047,
+          "ur_wrist_3_joint": -0.0056
+        },
+        "max_abs_err_rad": 0.0127,
+        "within_0_01_rad": false
+      },
+      "ret_0_20": {
+        "label": "LARGE_6AXIS_RET",
+        "action_status": 4,
+        "moveit_error_code": 1,
+        "planning_time_s": 0.0,
+        "wall_total_s": 2.736,
+        "traj_points": 21,
+        "target_rad": {
+          "ur_shoulder_pan_joint": 0.0002,
+          "ur_shoulder_lift_joint": 0.0479,
+          "ur_elbow_joint": 0.0656,
+          "ur_wrist_1_joint": -0.01,
+          "ur_wrist_2_joint": 0.0035,
+          "ur_wrist_3_joint": 0.0959
+        },
+        "final_state_rad": {
+          "ur_shoulder_pan_joint": 0.004,
+          "ur_shoulder_lift_joint": 0.0481,
+          "ur_elbow_joint": 0.076,
+          "ur_wrist_1_joint": -0.0118,
+          "ur_wrist_2_joint": 0.0036,
+          "ur_wrist_3_joint": 0.0976
+        },
+        "final_err_rad": {
+          "ur_shoulder_pan_joint": 0.0038,
+          "ur_shoulder_lift_joint": 0.0002,
+          "ur_elbow_joint": 0.0104,
+          "ur_wrist_1_joint": -0.0018,
+          "ur_wrist_2_joint": 0.0001,
+          "ur_wrist_3_joint": 0.0017
+        },
+        "max_abs_err_rad": 0.0104,
+        "within_0_01_rad": false
+      },
+      "trace_samples": 500
+    }
+  },
+  "step7_recovery": {
+    "activate_sh_immediate_after_error": "FAIL (1ms DDS publisher cleanup race + already-loaded controller spawner)",
+    "two_step_cli_recovery": "PASS (set_hardware_component_state inactive -> active + set_controller_state arm_controller active)",
+    "legacy_arm_cmd_regression": "NOT TESTED (repair_control / run_sim.py not launched in this isolated MoveIt run)"
+  }
+}
