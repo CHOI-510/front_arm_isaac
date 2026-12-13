@@ -36,7 +36,7 @@ def main():
         with Usd.EditContext(stage, stage.GetSessionLayer()):
             # Exclusive test. Disable authored ROS/control graphs and do not start ArmLink.
             for prim in list(stage.Traverse()):
-                if prim.IsActive() and prim.GetTypeName() == 'OmniGraph':
+                if prim.IsValid() and prim.IsActive() and prim.GetTypeName() == 'OmniGraph':
                     prim.SetActive(False)
             add_joint_graph(og, Sdf, roots[0])
         world = World(physics_dt=1 / 240, rendering_dt=1 / 60)
